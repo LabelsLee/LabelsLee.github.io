@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>클릭 게임</title>
+  <style>
+    body {
+      font-family: "Pretendard", sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #game-area {
+      margin-top: 20px;
+    }
+
+    #click-btn {
+      font-size: 20px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff7675;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #click-btn:hover {
+      background-color: #d63031;
+    }
+
+    #score, #timer {
+      font-size: 24px;
+      margin: 10px;
+      color: #2d3436;
+    }
+
+    #start-btn {
+      margin-top: 20px;
+      font-size: 18px;
+      padding: 10px 25px;
+      background: #00cec9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #start-btn:hover {
+      background: #0984e3;
+    }
+  </style>
+</head>
+<body>
+  <h1>⏱️ 클릭 게임</h1>
+  <div id="game-area">
+    <div id="score">점수: 0</div>
+    <div id="timer">남은 시간: 10초</div>
+    <button id="click-btn" disabled>클릭!</button>
+    <br>
+    <button id="start-btn">게임 시작</button>
+  </div>
+
+  <script>
+    let score = 0;
+    let timeLeft = 10;
+    let timerInterval;
+
+    const clickBtn = document.getElementById("click-btn");
+    const scoreDisplay = document.getElementById("score");
+    const timerDisplay = document.getElementById("timer");
+    const startBtn = document.getElementById("start-btn");
+
+    clickBtn.addEventListener("click", () => {
+      score++;
+      scoreDisplay.textContent = `점수: ${score}`;
+    });
+
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      timeLeft = 10;
+      scoreDisplay.textContent = `점수: ${score}`;
+      timerDisplay.textContent = `남은 시간: ${timeLeft}초`;
+      clickBtn.disabled = false;
+      startBtn.disabled = true;
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `남은 시간: ${timeLeft}초`;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          clickBtn.disabled = true;
+          startBtn.disabled = false;
+          alert(`게임 종료! 당신의 점수는 ${score}점입니다 🎉`);
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
